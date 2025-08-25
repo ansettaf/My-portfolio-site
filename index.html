@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anass</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ------------------- */
+        /* --- CSS Globals & Variables --- */
+        /* ------------------- */
+        :root {
+            --accent-color-hue: 280; /* Default Hue (A nice Unix-like Purple) */
+            --accent-color: hsl(var(--accent-color-hue), 90%, 65%);
+            --card-bg: rgba(15, 17, 26, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ------------------- */
+        /* --- Body & Background --- */
+        /* ------------------- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d0d12;
+            color: #dcdce0;
+            background-image: url('https://backiee.com/static/wallpapers/1000x563/410808.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            overflow: hidden; position: relative;
+        }
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: hsla(var(--accent-color-hue), 70%, 50%, 0.25);
+            z-index: 0; transition: background-color 0.5s ease;
+        }
+
+        /* ------------------- */
+        /* --- Tiling Grid Layout --- */
+        /* ------------------- */
+        .portfolio-grid {
+            position: relative; z-index: 1; display: grid;
+            width: 100vw; height: 100vh;
+            padding: 10px; gap: 10px;
+            grid-template-columns: 3fr 4fr 4fr 2fr 3fr; 
+            grid-template-rows: 60px 2fr 1fr 1.1fr; 
+        }
+
+        /* ------------------- */
+        /* --- Glass Card Style --- */
+        /* ------------------- */
+        .card {
+            background: var(--card-bg); border-radius: 8px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 20px;
+            overflow: hidden; /* Default to no scroll */
+            transition: border-color 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .can-scroll { overflow-y: auto; }
+        .can-scroll::-webkit-scrollbar { display: none; }
+        .can-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .card:hover { border-color: var(--accent-color); }
+
+        .card h3 {
+            color: var(--accent-color); margin-bottom: 15px;
+            font-weight: 600; font-family: 'Fira Code', monospace;
+            display: flex; align-items: center;
+            flex-shrink: 0;
+        }
+        .card h3::before { content: '['; margin-right: 0.5em; }
+        .card h3::after { content: ']'; margin-left: 0.5em; }
+        
+        /* ------------------- */
+        /* --- Final Card Placements --- */
+        /* ------------------- */
+        .top-bar { grid-column: 1 / -1; grid-row: 1 / 2; }
+        #card-1 { grid-column: 2 / 5; grid-row: 2 / 3; } /* whoami */
+        #card-2 { grid-column: 5 / 6; grid-row: 2 / 5; } /* roadmap */
+        #card-3 { grid-column: 1 / 2; grid-row: 2 / 4; } /* skills */
+        #card-4 { grid-column: 1 / 4; grid-row: 4 / 5; } /* system.log */
+        #card-5 { grid-column: 4 / 5; grid-row: 3 / 5; } /* contact */
+        #card-6 { grid-column: 2 / 4; grid-row: 3 / 4; } /* showcase */
+        
+        /* ------------------- */
+        /* --- Top Bar & Slider --- */
+        /* ------------------- */
+        .top-bar { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .top-bar-controls { display: flex; align-items: center; gap: 25px; }
+        #time-display { font-family: 'Fira Code', monospace; font-size: 1.1rem; }
+        input[type="range"] {
+            -webkit-appearance: none; appearance: none;
+            width: 120px; height: 2px;
+            background: linear-gradient(to right, hsl(0, 80%, 60%), hsl(60, 80%, 60%), hsl(120, 80%, 60%), hsl(180, 80%, 60%), hsl(240, 80%, 60%), hsl(300, 80%, 60%), hsl(360, 80%, 60%));
+            border-radius: 2px; outline: none; cursor: pointer;
+            opacity: 0.4; transition: opacity 0.3s ease;
+        }
+        .top-bar-controls:hover input[type="range"] { opacity: 1; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 8px; height: 16px; 
+            background: var(--accent-color);
+            border-radius: 2px;
+            border: 2px solid #fff;
+            margin-top: -7px;
+            transition: transform 0.2s ease;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 6px; height: 14px; 
+            background: var(--accent-color);
+            border-radius: 2px;
+            border: 2px solid #fff;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+
+
+        /* --- Typing Animation --- */
+        #typing-title { font-size: 1.2rem; font-weight: 400; font-family: 'Fira Code', monospace; }
+        #typing-role { color: var(--accent-color); font-weight: 600; }
+        .cursor { display: inline-block; background-color: var(--accent-color); width: 10px; margin-left: 4px; animation: blink 1s infinite; }
+        @keyframes blink { 50% { background-color: transparent; } }
+
+        /* --- Showcase & Quote Card --- */
+        #card-6 {
+            position: relative; padding: 20px;
+            background-image: url('https://static.vecteezy.com/system/resources/previews/060/524/392/non_2x/outer-space-background-sparkling-universe-glowing-in-the-dark-vector.jpg');
+            background-size: cover; background-position: center;
+            justify-content: center; align-items: center;
+            text-align: center;
+        }
+        #card-6::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--accent-color);
+            mix-blend-mode: color; border-radius: inherit;
+        }
+        #quote-display {
+            position: relative; z-index: 2;
+            font-size: 1.1rem; font-weight: 400; font-style: italic;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+            opacity: 1; transition: opacity 0.5s ease-in-out;
+        }
+        #quote-display.fade-out { opacity: 0; }
+
+        /* --- Animated Skills Card --- */
+        .skill-list { list-style: none; }
+        .skill { margin-bottom: 12px; }
+        .skill-info { display: flex; justify-content: space-between; font-family: 'Fira Code', monospace; font-size: 0.85rem; margin-bottom: 5px; color: #dcdce0; }
+        .skill-bar-container { width: 100%; height: 8px; background-color: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; }
+        .skill-bar-progress {
+            height: 100%; background-color: var(--accent-color);
+            border-radius: 4px; transform: scaleX(0); transform-origin: left;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+        @keyframes fillBar { to { transform: scaleX(1); } }
+        .skill:nth-child(1) .skill-bar-progress { animation-delay: 0.1s; width: 90%; }
+        .skill:nth-child(2) .skill-bar-progress { animation-delay: 0.2s; width: 70%; }
+        .skill:nth-child(3) .skill-bar-progress { animation-delay: 0.3s; width: 50%; }
+        .skill:nth-child(4) .skill-bar-progress { animation-delay: 0.4s; width: 90%; }
+        .skill:nth-child(5) .skill-bar-progress { animation-delay: 0.5s; width: 99%; }
+        .skill:nth-child(6) .skill-bar-progress { animation-delay: 0.6s; width: 70%; }
+        .skill:nth-child(7) .skill-bar-progress { animation-delay: 0.8s; width: 70%; }
+        .skill:nth-child(8) .skill-bar-progress { animation-delay: 0.7s; width: 80%; }
+        .skill:nth-child(9) .skill-bar-progress { animation-delay: 0.8s; width: 85%; }
+        
+        /* --- Contact Card --- */
+        #card-5 { align-items: center; } 
+        .contact-links {
+            width: 100%;
+            flex-grow: 1; display: flex; flex-direction: column;
+            justify-content: center; gap: 12px;
+        }
+        .contact-links a {
+            display: flex; align-items: center; justify-content: center;
+            padding: 10px; border-radius: 6px; color: #dcdce0;
+            text-decoration: none; font-weight: 400; font-size: 0.9rem;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        .contact-links a:hover { color: var(--accent-color); background-color: rgba(255, 255, 255, 0.07); }
+        .contact-links svg { width: 20px; height: 20px; margin-right: 12px; stroke-width: 1.5; }
+
+        /* --- `btop`-style System Log Card --- */
+        #card-4 { padding: 25px 20px; }
+        #btop-container {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            flex-grow: 1;
+            display: grid;
+            /* UPDATED: 4 data columns + 3 dividers */
+            grid-template-columns: 2fr 1px 1.5fr 1px 1.5fr 1px 2fr;
+            gap: 12px; /* Reduced gap */
+            align-items: flex-start;
+        }
+        .btop-divider { width: 1px; height: 100%; background-color: var(--border-color); }
+        .btop-column { display: flex; flex-direction: column; gap: 15px; height: 100%;}
+        .btop-graph-header { display: flex; justify-content: space-between; margin-bottom: 5px; color: #ccc; }
+        .graph-bar { line-height: 2; white-space: pre; font-size: 0.9rem; }
+        .graph-bar-filled { color: var(--accent-color); }
+        .graph-bar-empty { color: #555; }
+        .btop-section h4 { font-weight: 600; margin-bottom: 8px; color: #aaa; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
+        .network-stats, .disk-stats, .process-list { line-height: 1.6; }
+        .network-io-line { display: flex; justify-content: space-between; }
+        .network-up { color: #aaa; }
+        .network-down { color: #aaa; }
+        .process-list-header, .disk-list-header, .process-list-item, .disk-list-item {
+            display: grid;
+            gap: 10px;
+        }
+        .process-list-header, .disk-list-header { color: #aaa; }
+        .process-list-item, .disk-list-item { color: #bbb; }
+        .process-list-header, .process-list-item { grid-template-columns: 1fr 2fr; }
+        .disk-list-header, .disk-list-item { grid-template-columns: 1fr 1fr 1fr; }
+        .text-right { text-align: right; }
+        
+        /* --- `whoami` Card Styles --- */
+        .whoami-container {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+        .whoami-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .whoami-header svg { width: 22px; height: 22px; color: var(--accent-color); flex-shrink: 0; }
+        .whoami-header h4 { font-size: 0.9rem; color: #fff; margin: 0; }
+        .whoami-column p { font-size: 0.9rem; color: #bbb; line-height: 1.6; }
+        .whoami-divider { width: 1px; height: 100%; background-color: var(--border-color); }
+
+        /* --- Roadmap Card Styles --- */
+        .roadmap-section h4 { color: #ccc; font-size: 0.9rem; margin-top: 15px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .roadmap-section:first-child h4 { margin-top: 0; }
+        .roadmap-list { list-style: none; padding-left: 20px; font-size: 0.9rem; }
+        .roadmap-list li { position: relative; margin-bottom: 8px; color: #bbb; }
+        .roadmap-list li::before { position: absolute; left: -20px; font-family: 'Fira Code', monospace; }
+        .checklist li.step-complete { color: #888; text-decoration: line-through; }
+        .checklist li.step-complete::before { content: '✓'; color: var(--accent-color); }
+        .checklist li.step-current { color: #fff; font-weight: 600; }
+        .checklist li.step-current::before { content: '➤'; color: var(--accent-color); }
+        .focus-list li::before { content: '>'; color: var(--accent-color); }
+        .project-list li::before { content: '>'; color: var(--accent-color); }
+        .project-link { color: #fff; text-decoration: none; font-weight: 600; }
+        .project-link:hover { text-decoration: underline; }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            body { overflow: auto; }
+            .portfolio-grid { height: auto; min-height: 100vh; grid-template-columns: 1fr; grid-template-rows: auto; }
+            .card { overflow: visible; }
+            .top-bar, #card-1, #card-2, #card-3, #card-4, #card-5, #card-6 { grid-column: auto; grid-row: auto; display: flex; }
+            .top-bar { flex-direction: column; gap: 15px; padding: 20px; height: auto; }
+            #typing-title { text-align: center; }
+            #btop-container, .whoami-container { grid-template-columns: 1fr; gap: 20px; }
+            .btop-divider, .whoami-divider { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portfolio-grid">
+        <!-- Top Bar Card -->
+        <header class="card top-bar">
+            <h1 id="typing-title"></h1>
+            <div class="top-bar-controls">
+                <span id="time-display"></span>
+                <input type="range" id="color-slider" min="0" max="360" value="280">
+            </div>
+        </header>
+
+        <!-- Main Content Cards -->
+        <section class="card" id="card-1">
+            <h3>whoami</h3>
+            <div class="whoami-container">
+                <div class="whoami-column">
+                    <div class="whoami-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <h4>About Me</h4>
+                    </div>
+                    <p>I’m Anass, an aspiring systems and low-level programmer focused on mastering the fundamentals of computer science.  
+My current work revolves around building a strong foundation in C and Shell scripting through daily practice, debugging, and problem-solving.  
+
+I’m passionate about understanding how computers really work — from memory management and process control 
+to compilers, operating systems, and networks. I prefer building projects from scratch without relying on heavy frameworks, 
+in order to strengthen my mastery of low-level concepts and core programming principles.  </p>
+                </div>
+                <div class="whoami-divider"></div>
+                <div class="whoami-column">
+                    <div class="whoami-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 2.05.84 3.9 2.18 5.18L5 17h14l-2.18-2.82A6.94 6.94 0 0 0 19 9a7 7 0 0 0-7-7z"></path><path d="M12 22v-6"></path></svg>
+                        <h4>My Philosophy</h4>
+                    </div>
+                    <p>I see programming as a craft built on patience, curiosity, and persistence.  
+The real learning happens when things break — because fixing and understanding the "why" is where knowledge turns into mastery.  
+
+I believe in starting simple, building from the ground up, and never skipping the fundamentals.  
+Complex systems are just small pieces working together, and solving them means approaching challenges step by step.  
+
+For me, progress is not about rushing to the finish line, but about **discipline, consistency, and clarity of thought**.  
+Code should not just work — it should teach you something new every time you write it.  </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card can-scroll" id="card-2">
+            <h3>Roadmap</h3>
+            <div class="roadmap-section">
+                <h4>Admissions</h4>
+                <ul class="roadmap-list checklist">
+                    <li class="step-complete">Bac 2022</li>
+                    <li class="step-complete">Egiam school Bac +2 (Développement informatique)</li>
+                    <li class="step-current">UM6P 42 Network</li>
+                </ul>
+            </div>
+            <div class="roadmap-section">
+                <h4>Current Focus</h4>
+                <ul class="roadmap-list focus-list">
+                    <li>learning C++</li>
+                    <li>flutter & Node.js</li>
+                </ul>
+            </div>
+            <div class="roadmap-section">
+                <h4>Future Interests</h4>
+                <ul class="roadmap-list focus-list">
+                    <li>AI & Machine Learning</li>
+                    <li>Data Science</li>
+                </ul>
+            </div>
+            <div class="roadmap-section">
+                <h4>Projects</h4>
+                <ul class="roadmap-list project-list">
+                    <li><a href="https://github.com/ansettaf/monasabaty-login-page-" class="project-link" target="_blank" rel="noopener noreferrer">Monasabaty apps</a> -A modern, premium Flutter authentication app with sleek design inspired by Glovo, featuring video backgrounds, social login options, and smooth animations.</li>
+                    <li><a href="https://github.com/ansettaf/UM6P_42_Network" class="project-link" target="_blank" rel="noopener noreferrer">learning c</a> -  My progress in "c" Um6p</li>
+
+                </ul>
+            </div>
+        </section>
+
+        <section class="card can-scroll" id="card-3">
+            <h3>skills</h3>
+            <div class="skill-list">
+                <div class="skill"><div class="skill-info"><span>C</span><span>90%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>Shell</span><span>70%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>C++</span><span>50%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>HTML</span><span>90%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>CSS</span><span>99%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>Node JS</span><span>70%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>Python</span><span>70%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>Flutter</span><span>80%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+                <div class="skill"><div class="skill-info"><span>Java</span><span>85%</span></div><div class="skill-bar-container"><div class="skill-bar-progress"></div></div></div>
+            </div>
+        </section>
+
+        <section class="card" id="card-4">
+             <div id="btop-container">
+                <!-- Column 1: Graphs -->
+                <div class="btop-column">
+                    <div class="btop-section">
+                        <h4>Usage</h4>
+                        <div class="btop-graph">
+                            <div class="btop-graph-header"><span>CPU Usage</span><span id="cpu-value">0%</span></div>
+                            <div class="graph-bar" id="cpu-graph-bar"></div>
+                        </div>
+                        <div class="btop-graph">
+                            <div class="btop-graph-header"><span>Memory</span><span id="mem-value">0%</span></div>
+                            <div class="graph-bar" id="mem-graph-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="btop-divider"></div>
+                <!-- Column 2: Network -->
+                <div class="btop-column">
+                    <div class="btop-section">
+                        <h4>Network I/O</h4>
+                        <div class="network-stats">
+                            <div id="net-up" class="network-up">↑ 0.00 Mb/s</div>
+                            <div id="net-down" class="network-down">↓ 0.00 Mb/s</div>
+                        </div>
+                        <div class="network-stats" style="margin-top: 10px; color: #aaa;">
+                            <div>Total UP: 1.23 GB</div>
+                            <div>Total DOWN: 15.4 GB</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="btop-divider"></div>
+                <!-- Column 3: Processes -->
+                 <div class="btop-column">
+                    <div class="btop-section">
+                        <h4>Processes</h4>
+                        <div class="process-list">
+                            <div class="process-list-header"><span>CPU%</span><span>COMMAND</span></div>
+                            <div class="process-list-item"><span class="proc-cpu text-right">0.0</span><span>kernel_task</span></div>
+                            <div class="process-list-item"><span class="proc-cpu text-right">0.0</span><span>portfolio.js</span></div>
+                            <div class="process-list-item"><span class="proc-cpu text-right">0.0</span><span>sshd</span></div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Divider -->
+                <div class="btop-divider"></div>
+                <!-- NEW Column 4: Disk -->
+                 <div class="btop-column">
+                    <div class="btop-section">
+                        <h4>Disk Usage</h4>
+                        <div class="disk-stats">
+                            <div class="disk-list-header"><span>FILESYSTEM</span><span class="text-right">USED</span><span class="text-right">USE%</span></div>
+                            <div class="disk-list-item"><span>/dev/sda1</span><span class="text-right">150G</span><span class="text-right">59%</span></div>
+                            <div class="disk-list-item"><span>/dev/sdb1</span><span class="text-right">88G</span><span class="text-right">17%</span></div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <section class="card" id="card-5">
+            <h3>contact</h3>
+            <div class="contact-links">
+                <a href="https://github.com/ansettaf" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg><span>GitHub</span></a>
+                <a href="https://discord.com/users/938474498238337024" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-1 2.5"></path><path d="M8.5 17c0 1 -1.5 3 -2 3c-1.5 0 -2.833 -1.667 -3.5 -3c-.667 -1.667 -.5 -5.833 1.5 -11.5c1.457 -1.015 3 -1.34 4.5 -1.5l1 2.5"></path></svg><span>Discord</span></a>
+                <a href="https://www.instagram.com/stf_anass" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="4"></rect><circle cx="12" cy="12" r="3"></circle><line x1="16.5" y1="7.5" x2="16.5" y2="7.501"></line></svg><span>Instagram</span></a>
+                <a href="mailto:settafanass@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span>Gmail</span></a>
+                <a href="https://www.hackerrank.com/profile/settafanass" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.92,19.34V13.88h4.09v5.46Zm-8-12.2V1.68h12.2v5.46h-4.09V4.65H8.94V7.14Zm8,12.2V13.88h4.09v5.46ZM8.94,10.9v2.53h4.09V10.9Zm-4.09,0V1.68H.76v9.22Zm4.09,2.53v5.46H.76V13.43Z"></path></svg><span>HackerRank</span></a>
+            </div>
+        </section>
+
+        <section class="card" id="card-6">
+            <p id="quote-display"></p>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const timeElement = document.getElementById('time-display');
+            function updateTime() { timeElement.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); }
+            updateTime(); setInterval(updateTime, 1000);
+
+            const colorSlider = document.getElementById('color-slider');
+            colorSlider.addEventListener('input', (e) => { document.documentElement.style.setProperty('--accent-color-hue', e.target.value); });
+
+            const typingTitleElement = document.getElementById('typing-title');
+            const staticText = "~/> hello, i'm Anass Settaf and i'm a ";
+            const roles = ['programmer', 'designer', 'gamer', 'father', 'husband', 'learner', 'thinker', 'problem solver', 'dreamer', 'coder', 'developer', 'reader', 'winner', 'thriver', 'human', 'Anass'];
+            let roleIndex = 0; let charIndex = 0; let isDeleting = false;
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                const typeTimeout = isDeleting ? 100 : 150;
+                typingTitleElement.innerHTML = `${staticText}<span id="typing-role">${isDeleting ? currentRole.substring(0, charIndex - 1) : currentRole.substring(0, charIndex + 1)}</span><span class="cursor"> </span>`;
+                if (!isDeleting && charIndex < currentRole.length) { charIndex++; setTimeout(typeEffect, typeTimeout); } 
+                else if (isDeleting && charIndex > 0) { charIndex--; setTimeout(typeEffect, typeTimeout); } 
+                else { isDeleting = !isDeleting; if (!isDeleting) { roleIndex = (roleIndex + 1) % roles.length; } setTimeout(typeEffect, isDeleting ? 1200 : 150); }
+            }
+            typeEffect();
+
+            const quoteDisplay = document.getElementById('quote-display');
+            const quotes = [
+  "\"Talk is cheap. Show me the code.\" - Linus Torvalds",
+  "\"The best way to predict the future is to invent it.\" - Alan Kay",
+  "\"Programs must be written for people to read, and only incidentally for machines to execute.\" - Hal Abelson",
+  "\"Any fool can write code that a computer can understand. Good programmers write code that humans can understand.\" - Martin Fowler",
+  "\"Truth can only be found in one place: the code.\" - Robert C. Martin",
+  "\"To iterate is human, to recurse divine.\" - L. Peter Deutsch",
+  "\"The only way to go fast, is to go well.\" - Robert C. Martin",
+  "\"Before software can be reusable it first has to be usable.\" - Ralph Johnson",
+  "\"Experience is the name everyone gives to their mistakes.\" - Oscar Wilde",
+  "\"The function of good software is to make the complex appear simple.\" - Grady Booch",
+  "\"Simplicity is the soul of efficiency.\" - Austin Freeman",
+  "\"If debugging is the process of removing software bugs, then programming must be the process of putting them in.\" - Edsger W. Dijkstra",
+  "\"Programs are meant to be read by humans and only incidentally for computers to execute.\" - Harold Abelson",
+  "\"Code never lies, comments sometimes do.\" - Ron Jeffries",
+  "\"First, solve the problem. Then, write the code.\" - John Johnson",
+  "\"The best error message is the one that never shows up.\" - Thomas Fuchs",
+  "\"Walking on water and developing software from a specification are easy if both are frozen.\" - Edward V. Berard",
+  "\"Simplicity is prerequisite for reliability.\" - Edsger W. Dijkstra",
+  "\"Optimism is an occupational hazard of programming; feedback is the treatment.\" - Kent Beck",
+  "\"Any code of your own that you haven't looked at for six or more months might as well have been written by someone else.\" - Eagleson's Law",
+  "\"We suffer more often in imagination than in reality.\" - Seneca",
+  "\"He who fears death will never do anything worth of a man who is alive.\" - Seneca",
+  "\"If you want to improve, be content to be thought foolish and stupid.\" - Epictetus",
+  "\"The impediment to action advances action. What stands in the way becomes the way.\" - Marcus Aurelius",
+  "\"Waste no more time arguing about what a good coder should be. Be one.\" - inspired by Marcus Aurelius",
+  "\"No man is free who is not master of himself.\" - Epictetus",
+  "\"How long are you going to wait before you demand the best for yourself?\" - Epictetus",
+  "\"Don't explain your philosophy. Embody it.\" - Epictetus",
+  "\"Difficulties strengthen the mind, as labor does the body.\" - Seneca",
+  "\"Things happen as they must, and not as we wish.\" - Marcus Aurelius"
+]
+
+;
+            let lastQuoteIndex = -1;
+            function generateNewQuote() {
+                quoteDisplay.classList.add('fade-out');
+                setTimeout(() => {
+                    let randomIndex;
+                    do { randomIndex = Math.floor(Math.random() * quotes.length); } while (quotes.length > 1 && randomIndex === lastQuoteIndex);
+                    lastQuoteIndex = randomIndex;
+                    quoteDisplay.innerHTML = quotes[randomIndex];
+                    quoteDisplay.classList.remove('fade-out');
+                }, 500);
+            }
+            generateNewQuote(); setInterval(generateNewQuote, 9000);
+
+            // --- `btop`-style System Log Logic ---
+            const cpuValueEl = document.getElementById('cpu-value');
+            const cpuGraphBarEl = document.getElementById('cpu-graph-bar');
+            const memValueEl = document.getElementById('mem-value');
+            const memGraphBarEl = document.getElementById('mem-graph-bar');
+            const netUpEl = document.getElementById('net-up');
+            const netDownEl = document.getElementById('net-down');
+            const procCpuEls = document.querySelectorAll('.proc-cpu');
+            
+            const blockChar = '█';
+            const emptyBlockChar = '▒';
+            const barWidthInChars = 20;
+
+            function updateBtop() {
+                const cpuLoad = Math.random() * 40 + 15;
+                cpuValueEl.textContent = `${cpuLoad.toFixed(1)}%`;
+                drawGraph(cpuGraphBarEl, cpuLoad / 100);
+
+                const memLoad = Math.random() * 25 + 50;
+                memValueEl.textContent = `${memLoad.toFixed(1)}% (12.1/16.0 GB)`;
+                drawGraph(memGraphBarEl, memLoad / 100);
+                
+                netUpEl.textContent = `↑ ${(Math.random() * 5).toFixed(2)} Mb/s`;
+                netDownEl.textContent = `↓ ${(Math.random() * 25).toFixed(2)} Mb/s`;
+
+                procCpuEls.forEach(el => {
+                    el.textContent = `${(Math.random() * 5).toFixed(1)}`;
+                });
+            }
+            
+            function drawGraph(element, percentage) {
+                const filledCount = Math.round(barWidthInChars * percentage);
+                const emptyCount = barWidthInChars - filledCount;
+                if (emptyCount < 0) return;
+                element.innerHTML = `<span class="graph-bar-filled">${blockChar.repeat(filledCount)}</span><span class="graph-bar-empty">${emptyBlockChar.repeat(emptyCount)}</span>`;
+            }
+
+            setTimeout(() => {
+                updateBtop();
+                setInterval(updateBtop, 1500);
+            }, 100);
+
+            window.addEventListener('resize', updateBtop);
+        });
+    </script>
+</body>
+</html>
